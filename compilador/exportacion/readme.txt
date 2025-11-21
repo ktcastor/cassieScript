@@ -1,0 +1,1 @@
+Aquí iran todos los proyectos que se compilen al ser finalizados, ya con su código python base, su entorno de python, y sus librerias instaladas
