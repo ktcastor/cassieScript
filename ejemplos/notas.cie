@@ -1,0 +1,90 @@
+// Importamos los módulos necesarios de Qt6
+// Importamos los módulos necesarios de Qt6
+from PyQt6.QtWidgets import QApplication, QWidget, QVBoxLayout, QTextEdit, QMenuBar, QMenu
+from PyQt6.QtGui import QAction
+from PyQt6.QtCore import Qt
+
+// -------------------------------
+// Clase principal de la aplicación
+// -------------------------------
+Class BlocNotas(QWidget){
+
+    // Constructor de la clase
+    construct(this){
+        super().construct()
+        this.setWindowTitle("Bloc de notas CassieScript")
+        this.setFixedSize(600,400)
+
+        // Creamos los componentes
+        this.components()
+
+        // Mostramos la ventana
+        this.show()
+    }
+
+    // -------------------------------
+    // Componentes de la ventana
+    // -------------------------------
+    fn components(this){
+        // Layout principal
+        layout = QVBoxLayout(this)
+
+        // Editor de texto
+        this.editor = QTextEdit()
+        this.editor.setPlaceholderText("Escribe aquí...")
+        layout.addWidget(this.editor)
+
+        // Barra de menú
+        menu = QMenuBar()
+
+        // Menú Archivo
+        archivo = QMenu("Archivo", this)
+        nuevo = QAction("Nuevo", this)
+        nuevo.triggered.connect(lambda: this.nuevoDocumento())
+        archivo.addAction(nuevo)
+
+        // Menú Edición
+        edicion = QMenu("Edición", this)
+        limpiar = QAction("Limpiar texto", this)
+        limpiar.triggered.connect(lambda: this.limpiarTexto())
+        edicion.addAction(limpiar)
+
+        // Agregamos menús a la barra
+        menu.addMenu(archivo)
+        menu.addMenu(edicion)
+
+        // Insertamos menú en el layout
+        layout.setMenuBar(menu)
+
+        // Aplicamos layout a la ventana
+        this.setLayout(layout)
+    }
+
+    // -------------------------------
+    // Métodos de la clase
+    // -------------------------------
+
+    fn nuevoDocumento(this){
+        // Crea un nuevo documento (limpia el editor)
+        this.editor.clear()
+    }
+
+    fn limpiarTexto(this){
+        // Borra todo el texto escrito
+        this.editor.clear()
+    }
+}
+
+// -------------------------------
+// Punto de entrada de la aplicación
+// -------------------------------
+Class App{
+    construct(this){
+        app = QApplication([])
+        ventana = BlocNotas()
+        app.exec()
+    }
+}
+
+// Ejecutamos la aplicación
+App()
